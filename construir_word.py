@@ -297,13 +297,6 @@ def encabezado_y_pie(doc, libro):
 def apertura_capitulo(doc, libro, cap, versos):
     doc.add_heading(f"Capítulo {cap}", level=1)
     ornamento(doc, "─────  ✦  ─────", 11, despues=26)
-    p = doc.add_paragraph()
-    p.paragraph_format.line_spacing = 1.35
-    for v in versos:
-        r = p.add_run(f"{v['versiculo']}")
-        r.font.superscript, r.font.color.rgb, r.bold = True, DORADO, True
-        p.add_run(f" {v['texto']} ")
-    linea_centrada(doc, f"{libro} {cap}", 9.5, GRIS, versalitas=True, letras=1, antes=10)
 
 
 # ------------------------------------------------------------ Markdown -> Word

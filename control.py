@@ -3,7 +3,9 @@
   python control.py prompt                  Escribe prompt_completo.md (prompt + reglas de formato y profundidad)
   python control.py pasaje 36 27            Muestra el pasaje a decodificar con su contexto y la ruta de salida
   python control.py check 36 27             Control de calidad del archivo de ese versículo (OK o lista de defectos)
-  python control.py pendientes [N]          Próximos N versículos de Génesis sin resultado completo
+  python control.py pendientes [N]          Próximos N versículos del libro sin resultado completo
+
+  Todos aceptan --libro "Éxodo" (por defecto Génesis).
 """
 import sys
 from pathlib import Path
@@ -11,6 +13,10 @@ from pathlib import Path
 import generar as g
 
 LIBRO = "Génesis"
+if "--libro" in sys.argv:
+    _i = sys.argv.index("--libro")
+    LIBRO = sys.argv[_i + 1]
+    del sys.argv[_i:_i + 2]
 AQUI = Path(__file__).resolve().parent
 
 
